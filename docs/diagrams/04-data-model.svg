@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4.0 4.0 1108.0 376.0" role="img" aria-labelledby="t d">
+<title id="t">Documents, files, relations, chains and controls</title>
+<desc id="d">One document has several file variants. Relations link documents. A chain groups the documents of one process. Control points track dates and have a journal of decisions.</desc>
+<style>
+.card { fill:#ffffff; stroke:#d0d7de; }
+.t { font:600 13px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill:#1f2328; }
+.s { font:400 11px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill:#59636e; }
+.cap { font:700 10px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; letter-spacing:.09em; fill:#59636e; }
+.lbl { font:500 11px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill:#3d444d; stroke:#ffffff; stroke-width:4; paint-order:stroke; stroke-linejoin:round; }
+.lblh { font:500 11px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill:#9a6700; stroke:#ffffff; stroke-width:4; paint-order:stroke; stroke-linejoin:round; }
+.e { fill:none; stroke:#6e7781; stroke-width:1.6; }
+.eh { fill:none; stroke:#bf8700; stroke-width:1.6; stroke-dasharray:5 4; }
+.ed { fill:none; stroke:#8c959f; stroke-width:1.4; stroke-dasharray:2 3; }
+.ah { fill:#6e7781; } .ahh { fill:#bf8700; }
+.frame { fill:#f6f8fa; stroke:#d8dee4; }
+.k-agent { fill:#ddf4ff; stroke:#0969da; stroke-width:1.5; }
+.k-human { fill:#fff8c5; stroke:#bf8700; stroke-width:2; }
+.k-data  { fill:#f6f8fa; stroke:#8c959f; stroke-width:1.5; }
+.k-bad   { fill:#ffebe9; stroke:#cf222e; stroke-width:1.5; }
+.k-good  { fill:#dafbe1; stroke:#1a7f37; stroke-width:1.5; }
+.k-plain { fill:#ffffff; stroke:#8c959f; stroke-width:1.5; }
+.k-ext   { fill:#fbefff; stroke:#8250df; stroke-width:1.5; }
+@media (prefers-color-scheme: dark) {
+.card { fill:#0d1117; stroke:#30363d; }
+.t { fill:#e6edf3; } .s { fill:#9198a1; } .cap { fill:#9198a1; }
+.lbl { fill:#c9d1d9; stroke:#0d1117; } .lblh { fill:#e3b341; stroke:#0d1117; }
+.e { stroke:#8b949e; } .eh { stroke:#d29922; } .ed { stroke:#6e7681; }
+.ah { fill:#8b949e; } .ahh { fill:#d29922; }
+.frame { fill:#161b22; stroke:#30363d; }
+.k-agent { fill:#0c2d6b; stroke:#58a6ff; }
+.k-human { fill:#3d2e00; stroke:#d29922; }
+.k-data  { fill:#161b22; stroke:#6e7681; }
+.k-bad   { fill:#490202; stroke:#ff7b72; }
+.k-good  { fill:#033a16; stroke:#3fb950; }
+.k-plain { fill:#0d1117; stroke:#6e7681; }
+.k-ext   { fill:#2d1b4e; stroke:#bc8cff; }
+}
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0 0L10 5L0 10z"/></marker><marker id="ahh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ahh" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="card" x="4.5" y="4.5" width="1107.0" height="375.0" rx="14"/>
+<path class="e" d="M218.0 175.0 L318.0 175.0" marker-end="url(#ah)"/>
+<path class="e" d="M508.0 175.0 L516.0 175.0 Q524.0 175.0 524.0 167.0 L524.0 72.0 Q524.0 63.0 533.0 63.0 L608.0 63.0" marker-end="url(#ah)"/>
+<path class="e" d="M508.0 175.0 L608.0 175.0" marker-end="url(#ah)"/>
+<path class="e" d="M508.0 175.0 L516.0 175.0 Q524.0 175.0 524.0 183.0 L524.0 278.0 Q524.0 287.0 533.0 287.0 L608.0 287.0" marker-end="url(#ah)"/>
+<path class="e" d="M798.0 287.0 L898.0 287.0" marker-end="url(#ah)"/>
+<rect class="k-agent" x="28.0" y="140.0" width="190" height="70" rx="10"/>
+<text class="t" x="123.0" y="165.0" text-anchor="middle">CHAIN</text>
+<text class="s" x="123.0" y="182.0" text-anchor="middle">CHAIN-YYYY-NNNNNN</text>
+<text class="s" x="123.0" y="196.0" text-anchor="middle">one process and its status</text>
+<rect class="k-human" x="318.0" y="138.0" width="190" height="74" rx="10"/>
+<text class="t" x="413.0" y="165.0" text-anchor="middle">DOC</text>
+<text class="s" x="413.0" y="182.0" text-anchor="middle">DOC-YYYY-NNNNNN</text>
+<text class="s" x="413.0" y="196.0" text-anchor="middle">the legal text itself</text>
+<rect class="k-data" x="608.0" y="28.0" width="190" height="70" rx="10"/>
+<text class="t" x="703.0" y="53.0" text-anchor="middle">FILE</text>
+<text class="s" x="703.0" y="70.0" text-anchor="middle">docx, pdf, scan, copy</text>
+<text class="s" x="703.0" y="84.0" text-anchor="middle">signature_status lives here</text>
+<rect class="k-agent" x="608.0" y="140.0" width="190" height="70" rx="10"/>
+<text class="t" x="703.0" y="165.0" text-anchor="middle">REL</text>
+<text class="s" x="703.0" y="182.0" text-anchor="middle">responds_to, challenges</text>
+<text class="s" x="703.0" y="196.0" text-anchor="middle">needs textual evidence</text>
+<rect class="k-agent" x="608.0" y="252.0" width="190" height="70" rx="10"/>
+<text class="t" x="703.0" y="277.0" text-anchor="middle">DL</text>
+<text class="s" x="703.0" y="294.0" text-anchor="middle">control point</text>
+<text class="s" x="703.0" y="308.0" text-anchor="middle">filing_status</text>
+<rect class="k-data" x="898.0" y="252.0" width="190" height="70" rx="10"/>
+<text class="t" x="993.0" y="277.0" text-anchor="middle">ACTION</text>
+<text class="s" x="993.0" y="294.0" text-anchor="middle">append-only journal</text>
+<text class="s" x="993.0" y="308.0" text-anchor="middle">of decisions</text>
+<text class="lbl" x="268.0" y="172.0" text-anchor="middle">groups</text>
+<text class="lbl" x="566.0" y="60.0" text-anchor="middle">has variants</text>
+<text class="lbl" x="558.0" y="172.0" text-anchor="middle">links</text>
+<text class="lbl" x="566.0" y="284.0" text-anchor="middle">tracked by</text>
+<text class="lbl" x="848.0" y="284.0" text-anchor="middle">history</text>
+<rect class="k-human" x="28.0" y="352.0" width="22" height="14" rx="4"/>
+<text class="s" x="58.0" y="363.0">Human decides</text>
+<rect class="k-agent" x="158.0" y="352.0" width="22" height="14" rx="4"/>
+<text class="s" x="188.0" y="363.0">Agent or tool</text>
+<rect class="k-data" x="288.0" y="352.0" width="22" height="14" rx="4"/>
+<text class="s" x="318.0" y="363.0">Data or file</text>
+</svg>

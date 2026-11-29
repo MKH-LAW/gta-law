@@ -1,0 +1,11 @@
+# TypeSafe classifier settings. Copy values into your shell, not into the vault.
+
+# Required to run; read from the environment only, never printed or stored.
+# TYPESAFE_API_KEY=
+
+# Required on the command line before any text is sent:
+#   --allow-external-document-text
+# Defaults (untested on any labelled sample; do not treat as calibrated):
+#   --confidence-threshold 0.85
+#   --evidence-threshold   0.90
+#   --max-chars            12000

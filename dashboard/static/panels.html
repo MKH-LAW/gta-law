@@ -1,0 +1,14 @@
+<div class="status-bar" role="status"><span id="syncState">Проверка свежести данных…</span><span>Локальный дашборд · ничего не подаёт и не отправляет</span></div>
+<div class="side-panels">
+  <p><a href="/coverage">Контроль полноты: карточки, оригиналы и очередь непривязанных файлов</a>. Число карточек не равно числу исходных файлов.</p>
+  <!--evidence--><details id="evidencePanel"><summary>Поиск доказательств</summary>
+    <p>Точные фрагменты сохранённых текстов со ссылками на источники. Найденный ответ проверяется по исходному документу.</p>
+    <form id="evidenceForm"><label for="evidenceQuery">Номер обращения, дело или содержание документа</label>
+      <div class="search-row"><input id="evidenceQuery" placeholder="Например: жалоба и номер обращения" minlength="2" maxlength="500" required><button id="evidenceSubmit">Найти</button></div></form>
+    <p id="evidenceState" role="status"></p><div id="evidenceResults"></div>
+  </details><!--/evidence-->
+  <details id="outboxPanel"><summary>Предложения решений <span id="outboxCount"></span></summary>
+    <p>Сначала проверьте предложение и документ-основание, затем подтвердите запись. Решение дописывается в журнал контрольных действий хранилища (registry/control-actions.jsonl). Жалобы и обращения здесь не отправляются.</p>
+    <div id="outboxItems"></div>
+  </details>
+</div>

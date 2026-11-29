@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10.0 -32.0 988.0 388.0" role="img" aria-labelledby="t d">
+<title id="t">Eight separate events instead of one &#x27;filed&#x27;</title>
+<desc id="d">Prepared, approved, signed, sent, received, registered, under review and result are eight events, each with its own evidence. Recording one never sets another.</desc>
+<style>
+.card { fill:#ffffff; stroke:#d0d7de; }
+.t { font:600 13px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill:#1f2328; }
+.s { font:400 11px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill:#59636e; }
+.cap { font:700 10px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; letter-spacing:.09em; fill:#59636e; }
+.lbl { font:500 11px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill:#3d444d; stroke:#ffffff; stroke-width:4; paint-order:stroke; stroke-linejoin:round; }
+.lblh { font:500 11px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill:#9a6700; stroke:#ffffff; stroke-width:4; paint-order:stroke; stroke-linejoin:round; }
+.e { fill:none; stroke:#6e7781; stroke-width:1.6; }
+.eh { fill:none; stroke:#bf8700; stroke-width:1.6; stroke-dasharray:5 4; }
+.ed { fill:none; stroke:#8c959f; stroke-width:1.4; stroke-dasharray:2 3; }
+.ah { fill:#6e7781; } .ahh { fill:#bf8700; }
+.frame { fill:#f6f8fa; stroke:#d8dee4; }
+.k-agent { fill:#ddf4ff; stroke:#0969da; stroke-width:1.5; }
+.k-human { fill:#fff8c5; stroke:#bf8700; stroke-width:2; }
+.k-data  { fill:#f6f8fa; stroke:#8c959f; stroke-width:1.5; }
+.k-bad   { fill:#ffebe9; stroke:#cf222e; stroke-width:1.5; }
+.k-good  { fill:#dafbe1; stroke:#1a7f37; stroke-width:1.5; }
+.k-plain { fill:#ffffff; stroke:#8c959f; stroke-width:1.5; }
+.k-ext   { fill:#fbefff; stroke:#8250df; stroke-width:1.5; }
+@media (prefers-color-scheme: dark) {
+.card { fill:#0d1117; stroke:#30363d; }
+.t { fill:#e6edf3; } .s { fill:#9198a1; } .cap { fill:#9198a1; }
+.lbl { fill:#c9d1d9; stroke:#0d1117; } .lblh { fill:#e3b341; stroke:#0d1117; }
+.e { stroke:#8b949e; } .eh { stroke:#d29922; } .ed { stroke:#6e7681; }
+.ah { fill:#8b949e; } .ahh { fill:#d29922; }
+.frame { fill:#161b22; stroke:#30363d; }
+.k-agent { fill:#0c2d6b; stroke:#58a6ff; }
+.k-human { fill:#3d2e00; stroke:#d29922; }
+.k-data  { fill:#161b22; stroke:#6e7681; }
+.k-bad   { fill:#490202; stroke:#ff7b72; }
+.k-good  { fill:#033a16; stroke:#3fb950; }
+.k-plain { fill:#0d1117; stroke:#6e7681; }
+.k-ext   { fill:#2d1b4e; stroke:#bc8cff; }
+}
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0 0L10 5L0 10z"/></marker><marker id="ahh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ahh" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="card" x="-9.5" y="-31.5" width="987.0" height="387.0" rx="14"/>
+<rect class="frame" x="14.0" y="-8.0" width="940.0" height="120.0" rx="12"/>
+<text class="cap" x="28.0" y="9.0">DONE BY THE OWNER AND THE AGENT</text>
+<rect class="frame" x="14.0" y="142.0" width="940.0" height="120.0" rx="12"/>
+<text class="cap" x="28.0" y="159.0">DONE BY THE BODY, SEEN THROUGH THE PORTAL</text>
+<path class="e" d="M232.0 63.0 L264.0 63.0" marker-end="url(#ah)"/>
+<path class="e" d="M468.0 63.0 L500.0 63.0" marker-end="url(#ah)"/>
+<path class="e" d="M704.0 63.0 L736.0 63.0" marker-end="url(#ah)"/>
+<path class="e" d="M838.0 98.0 L838.0 118.0 Q838.0 127.0 829.0 127.0 L139.0 127.0 Q130.0 127.0 130.0 136.0 L130.0 178.0" marker-end="url(#ah)"/>
+<path class="e" d="M232.0 213.0 L264.0 213.0" marker-end="url(#ah)"/>
+<path class="e" d="M468.0 213.0 L500.0 213.0" marker-end="url(#ah)"/>
+<path class="e" d="M704.0 213.0 L736.0 213.0" marker-end="url(#ah)"/>
+<rect class="k-agent" x="28.0" y="28.0" width="204" height="70" rx="10"/>
+<text class="t" x="130.0" y="60.0" text-anchor="middle">1 prepared</text>
+<text class="s" x="130.0" y="77.0" text-anchor="middle">draft in the vault</text>
+<rect class="k-human" x="264.0" y="28.0" width="204" height="70" rx="10"/>
+<text class="t" x="366.0" y="60.0" text-anchor="middle">2 approved</text>
+<text class="s" x="366.0" y="77.0" text-anchor="middle">named version + hash</text>
+<rect class="k-human" x="500.0" y="28.0" width="204" height="70" rx="10"/>
+<text class="t" x="602.0" y="60.0" text-anchor="middle">3 signed</text>
+<text class="s" x="602.0" y="77.0" text-anchor="middle">PDF + .sig, both hashed</text>
+<rect class="k-agent" x="736.0" y="28.0" width="204" height="70" rx="10"/>
+<text class="t" x="838.0" y="60.0" text-anchor="middle">4 sent</text>
+<text class="s" x="838.0" y="77.0" text-anchor="middle">receipt, submission number</text>
+<rect class="k-data" x="28.0" y="178.0" width="204" height="70" rx="10"/>
+<text class="t" x="130.0" y="210.0" text-anchor="middle">5 received</text>
+<text class="s" x="130.0" y="227.0" text-anchor="middle">portal status with a date</text>
+<rect class="k-data" x="264.0" y="178.0" width="204" height="70" rx="10"/>
+<text class="t" x="366.0" y="210.0" text-anchor="middle">6 registered</text>
+<text class="s" x="366.0" y="227.0" text-anchor="middle">number or notice in hand</text>
+<rect class="k-data" x="500.0" y="178.0" width="204" height="70" rx="10"/>
+<text class="t" x="602.0" y="210.0" text-anchor="middle">7 under review</text>
+<text class="s" x="602.0" y="227.0" text-anchor="middle">status or notice</text>
+<rect class="k-good" x="736.0" y="178.0" width="204" height="70" rx="10"/>
+<text class="t" x="838.0" y="210.0" text-anchor="middle">8 result</text>
+<text class="s" x="838.0" y="227.0" text-anchor="middle">decision stored as a document</text>
+<text class="s" x="484.0" y="294.0" text-anchor="middle">Recording one rung never sets another. Unknown is not absent.</text>
+<rect class="k-human" x="14.0" y="328.0" width="22" height="14" rx="4"/>
+<text class="s" x="44.0" y="339.0">Human decides</text>
+<rect class="k-agent" x="144.0" y="328.0" width="22" height="14" rx="4"/>
+<text class="s" x="174.0" y="339.0">Agent or tool</text>
+<rect class="k-data" x="274.0" y="328.0" width="22" height="14" rx="4"/>
+<text class="s" x="304.0" y="339.0">Data or file</text>
+<rect class="k-good" x="398.0" y="328.0" width="22" height="14" rx="4"/>
+<text class="s" x="428.0" y="339.0">Outcome</text>
+</svg>

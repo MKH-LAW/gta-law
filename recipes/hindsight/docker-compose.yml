@@ -1,0 +1,154 @@
+# Hindsight retrieval projection for a GTA Law vault: CPU, single machine.
+#
+# Defaults keep every byte on this machine:
+#   - no LLM (chunks-only mode; no summaries, no "reflect")
+#   - local ONNX embeddings (multilingual-e5-small, MIT)
+#   - local permissive reranker (bge-reranker-v2-m3, Apache-2.0), or none
+#   - ports bound to 127.0.0.1, database on an internal (no-egress) network
+# Every deviation (LLM provider, Jina reranker, remote access) is an explicit
+# edit of .env and is described in README.md and docs/optional-services.md.
+#
+# Not run in the session that wrote it (no Docker there); only reviewed
+# against the upstream 0.10.3 configuration names.
+name: gta-hindsight
+
+services:
+  hindsight-db:
+    image: ${PGVECTOR_IMAGE:-pgvector/pgvector:pg18}
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${HINDSIGHT_DB_USER:-hindsight}
+      POSTGRES_PASSWORD: ${HINDSIGHT_DB_PASSWORD:?Set HINDSIGHT_DB_PASSWORD in .env}
+      POSTGRES_DB: ${HINDSIGHT_DB_NAME:-hindsight}
+    volumes:
+      - hindsight_pg_data:/var/lib/postgresql/18/docker
+    networks:
+      - db-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    cpus: "2.0"
+    mem_limit: 4g
+    pids_limit: 256
+    stop_grace_period: 60s
+
+  hindsight-app:
+    build:
+      context: .
+      args:
+        HINDSIGHT_VERSION: ${HINDSIGHT_VERSION:-0.10.3}
+        APPLY_CPU_FP32_PATCH: ${APPLY_CPU_FP32_PATCH:-0}
+    image: gta-law/hindsight:${HINDSIGHT_VERSION:-0.10.3}-cpu
+    restart: unless-stopped
+    env_file:
+      - .env
+    depends_on:
+      hindsight-db:
+        condition: service_healthy
+    ports:
+      # Loopback only. Do not publish to other interfaces without TLS and a
+      # firewall; the API holds your document text.
+      - "127.0.0.1:8888:8888"
+      - "127.0.0.1:9999:9999"
+    environment:
+      HINDSIGHT_API_DATABASE_URL: postgresql://${HINDSIGHT_DB_USER:-hindsight}:${HINDSIGHT_DB_PASSWORD}@hindsight-db:5432/${HINDSIGHT_DB_NAME:-hindsight}
+      HINDSIGHT_API_RUN_MIGRATIONS_ON_STARTUP: "true"
+      HINDSIGHT_API_DB_POOL_MIN_SIZE: "1"
+      HINDSIGHT_API_DB_POOL_MAX_SIZE: "8"
+      HINDSIGHT_API_DB_STATEMENT_TIMEOUT: "120"
+
+      # Every request must carry the bearer token. This is the token that
+      # GTA_HINDSIGHT_API_KEY holds on the client side.
+      HINDSIGHT_API_TENANT_EXTENSION: hindsight_api.extensions.builtin.tenant:ApiKeyTenantExtension
+      HINDSIGHT_API_TENANT_API_KEY: ${HINDSIGHT_API_TENANT_API_KEY:?Set HINDSIGHT_API_TENANT_API_KEY in .env}
+      HINDSIGHT_API_MCP_ENABLED: "false"
+      HINDSIGHT_CP_DATAPLANE_API_URL: http://localhost:8888
+      HINDSIGHT_CP_DATAPLANE_API_KEY: ${HINDSIGHT_API_TENANT_API_KEY}
+      HINDSIGHT_CP_ACCESS_KEY: ${HINDSIGHT_CP_ACCESS_KEY:?Set HINDSIGHT_CP_ACCESS_KEY in .env}
+
+      # LLM: "none" = chunks-only mode, nothing is sent to a model provider.
+      # Set a provider and key in .env only after reading docs/optional-services.md.
+      # Provider settings (key, model, base URL) are read from .env through
+      # env_file, so unset values stay unset instead of becoming empty strings.
+      HINDSIGHT_API_LLM_PROVIDER: ${HINDSIGHT_API_LLM_PROVIDER:-none}
+
+      # Embeddings: multilingual-e5-small, ONNX, files mounted from ./models
+      # (see scripts/fetch-models.sh). 384 dimensions, "query: "/"passage: "
+      # prefixes are required by the model.
+      HINDSIGHT_API_EMBEDDINGS_PROVIDER: onnx
+      HINDSIGHT_API_EMBEDDINGS_ONNX_MODEL_ID: intfloat/multilingual-e5-small
+      HINDSIGHT_API_EMBEDDINGS_ONNX_MODEL_PATH: /app/models/multilingual-e5-small/onnx/model.onnx
+      HINDSIGHT_API_EMBEDDINGS_ONNX_TOKENIZER_NAME_OR_PATH: /app/models/multilingual-e5-small
+      HINDSIGHT_API_EMBEDDINGS_ONNX_DIMENSIONS: "384"
+      HINDSIGHT_API_EMBEDDINGS_ONNX_QUERY_PREFIX: "query: "
+      HINDSIGHT_API_EMBEDDINGS_ONNX_PASSAGE_PREFIX: "passage: "
+
+      # Reranker. "local" + bge-reranker-v2-m3 (Apache-2.0, plain XLM-RoBERTa,
+      # no custom code), or "rrf" for no reranking model at all.
+      # trust_remote_code stays "false"; see README.md before changing it.
+      HINDSIGHT_API_RERANKER_PROVIDER: ${HINDSIGHT_API_RERANKER_PROVIDER:-local}
+      HINDSIGHT_API_RERANKER_LOCAL_MODEL: ${HINDSIGHT_API_RERANKER_LOCAL_MODEL:-/app/models/bge-reranker-v2-m3}
+      HINDSIGHT_API_RERANKER_LOCAL_TRUST_REMOTE_CODE: ${HINDSIGHT_API_RERANKER_LOCAL_TRUST_REMOTE_CODE:-false}
+      HINDSIGHT_API_RERANKER_LOCAL_MAX_CONCURRENT: "2"
+      HINDSIGHT_API_RERANKER_MAX_CANDIDATES: "50"
+
+      # "simple" avoids an English-only stemming dictionary on Russian text.
+      HINDSIGHT_API_TEXT_SEARCH_EXTENSION: native
+      HINDSIGHT_API_TEXT_SEARCH_EXTENSION_NATIVE_LANGUAGE: simple
+      HINDSIGHT_API_RECALL_MAX_CONCURRENT: "2"
+      HINDSIGHT_API_RECALL_CONNECTION_BUDGET: "2"
+
+      HINDSIGHT_API_WORKER_ENABLED: "true"
+      HINDSIGHT_API_WORKER_MAX_SLOTS: "2"
+      HINDSIGHT_API_OPERATION_RETENTION_DAYS: "1"
+
+      # Keep the server's own footprint of your text small.
+      HINDSIGHT_API_STORE_DOCUMENT_TEXT: "false"
+      HINDSIGHT_API_LLM_TRACE_ENABLED: "false"
+      HINDSIGHT_API_OTEL_TRACES_ENABLED: "false"
+      HINDSIGHT_API_ACCESS_LOG: "false"
+      HINDSIGHT_API_AUDIT_LOG_ENABLED: "true"
+      HINDSIGHT_API_AUDIT_LOG_RETENTION_DAYS: "30"
+
+      # Never fetch models at runtime: a missing file fails loudly instead.
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+
+      OMP_NUM_THREADS: "4"
+      OPENBLAS_NUM_THREADS: "4"
+      MKL_NUM_THREADS: "4"
+    volumes:
+      - ./models:/app/models:ro
+    networks:
+      - db-net
+      # A normal bridge network: it is what lets the loopback port mappings
+      # work. Docker does not block outbound traffic on it. With the default
+      # LLM_PROVIDER=none the application makes no outbound calls of its own
+      # (models are read from ./models, HF_HUB_OFFLINE=1). If you need that
+      # enforced rather than configured, add a host firewall rule for this
+      # container's network.
+      - app-net
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD-SHELL", "python -c 'import urllib.request; urllib.request.urlopen(\"http://127.0.0.1:8888/health\", timeout=5).read()'"]
+      interval: 10s
+      timeout: 8s
+      retries: 12
+      start_period: 90s
+    cpus: "4.0"
+    mem_limit: 8g
+    pids_limit: 512
+    stop_grace_period: 60s
+
+networks:
+  db-net:
+    internal: true
+  app-net:
+    driver: bridge
+
+volumes:
+  hindsight_pg_data:

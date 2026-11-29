@@ -1,0 +1,58 @@
+name: CI
+
+# Tests, lint and the privacy scan. No secrets are used and nothing is
+# contacted except the Python package index (pip). Poppler, Tesseract and
+# LibreOffice are deliberately not installed: the suite must pass without them.
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Python ${{ matrix.python }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python: ["3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # the privacy scan also reads the history
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[extraction,duckdb,dev]"
+      - name: Tests
+        run: python -m pytest
+      - name: Lint
+        run: python -m ruff check .
+      - name: Privacy scan (built-in patterns; no deny-list in CI)
+        run: scripts/check.sh --scan-only
+
+  install-script:
+    name: scripts/install.sh on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install with the script
+        run: scripts/install.sh
+      - name: Tests inside the created environment
+        run: .venv/bin/python -m pytest

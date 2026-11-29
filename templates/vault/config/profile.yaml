@@ -1,0 +1,43 @@
+# Filing profile of this vault (PRIVATE: never commit this file to a public repository).
+#
+# Canonical location: $GTA_VAULT_ROOT/config/profile.yaml. The five skills in the
+# toolkit's skills/ folder read these parameters; they never contain real values.
+# Values left empty (null / "" / []) mean "ask the user"; the defaults stated in each
+# skill apply where a skill names one. A worked example with fictional values is in
+# skills/russian-legal-drafting/references/profile.template.md.
+# Neither the tools nor the dashboard read this file; only the skills (the agent) do.
+
+applicant:
+  full_name: null                      # as in the passport
+  registration_address: null
+  address_for_court_notices: null      # or the word same_as_registration_address
+  contacts:
+    email: null
+    phone: null
+  residence_note: ""                   # circumstances with legal weight; empty = omit
+  income_note: ""                      # source of documented income for maintenance calculations; empty = omit
+  representative: null                 # name and authority document, or null
+
+excluded_particulars: []               # data or persons to keep out of every court text, header, footer and attachment list
+
+format_order: [theses, word, pdf]      # approval stages
+pdf_requires_word_approval: true       # no PDF, not even a layout check, before the final Word is approved
+font_color: "000000"                   # black everywhere, no theme colours
+no_clock_time_in_texts: true           # no hours/minutes/time zone in filed texts
+signature_mode: null                   # ukep | handwritten | portal  (null = ask)
+gosuslugi_fssp_word_exception: false   # true: complaints typed directly into the ФССП form need no Word stage
+
+portal_text_profile:                   # a RECORDED LOCAL PROFILE, not a universal rule: the live field decides
+  max_chars: null
+  allowed_punctuation: null
+  forbidden_characters: null
+
+fssp_submissions:
+  min_interval_minutes: null           # minimum gap between actual submissions; null = none
+  recent_submissions_window_days: 10   # look-back for duplicate checks
+  allow_validator_workaround: false    # opt-in only, per submission
+  receipt_presumption: filing_date     # working assumption for computing the bailiff-complaint period
+
+gosuslugi_collection:
+  skip_notification_types: []          # notice types to skip unless the request includes them
+  default_destination: null            # null = ask

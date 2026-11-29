@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20.0 -37.0 990.0 487.0" role="img" aria-labelledby="t d">
+<title id="t">How the five skills chain in the process</title>
+<desc id="d">Collection feeds the vault. Self-review and drafting prepare the document. Remote access and bailiff submissions are the two filing helpers. The owner signs and confirms; the agent files.</desc>
+<style>
+.card { fill:#ffffff; stroke:#d0d7de; }
+.t { font:600 13px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill:#1f2328; }
+.s { font:400 11px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill:#59636e; }
+.cap { font:700 10px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; letter-spacing:.09em; fill:#59636e; }
+.lbl { font:500 11px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill:#3d444d; stroke:#ffffff; stroke-width:4; paint-order:stroke; stroke-linejoin:round; }
+.lblh { font:500 11px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill:#9a6700; stroke:#ffffff; stroke-width:4; paint-order:stroke; stroke-linejoin:round; }
+.e { fill:none; stroke:#6e7781; stroke-width:1.6; }
+.eh { fill:none; stroke:#bf8700; stroke-width:1.6; stroke-dasharray:5 4; }
+.ed { fill:none; stroke:#8c959f; stroke-width:1.4; stroke-dasharray:2 3; }
+.ah { fill:#6e7781; } .ahh { fill:#bf8700; }
+.frame { fill:#f6f8fa; stroke:#d8dee4; }
+.k-agent { fill:#ddf4ff; stroke:#0969da; stroke-width:1.5; }
+.k-human { fill:#fff8c5; stroke:#bf8700; stroke-width:2; }
+.k-data  { fill:#f6f8fa; stroke:#8c959f; stroke-width:1.5; }
+.k-bad   { fill:#ffebe9; stroke:#cf222e; stroke-width:1.5; }
+.k-good  { fill:#dafbe1; stroke:#1a7f37; stroke-width:1.5; }
+.k-plain { fill:#ffffff; stroke:#8c959f; stroke-width:1.5; }
+.k-ext   { fill:#fbefff; stroke:#8250df; stroke-width:1.5; }
+@media (prefers-color-scheme: dark) {
+.card { fill:#0d1117; stroke:#30363d; }
+.t { fill:#e6edf3; } .s { fill:#9198a1; } .cap { fill:#9198a1; }
+.lbl { fill:#c9d1d9; stroke:#0d1117; } .lblh { fill:#e3b341; stroke:#0d1117; }
+.e { stroke:#8b949e; } .eh { stroke:#d29922; } .ed { stroke:#6e7681; }
+.ah { fill:#8b949e; } .ahh { fill:#d29922; }
+.frame { fill:#161b22; stroke:#30363d; }
+.k-agent { fill:#0c2d6b; stroke:#58a6ff; }
+.k-human { fill:#3d2e00; stroke:#d29922; }
+.k-data  { fill:#161b22; stroke:#6e7681; }
+.k-bad   { fill:#490202; stroke:#ff7b72; }
+.k-good  { fill:#033a16; stroke:#3fb950; }
+.k-plain { fill:#0d1117; stroke:#6e7681; }
+.k-ext   { fill:#2d1b4e; stroke:#bc8cff; }
+}
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0 0L10 5L0 10z"/></marker><marker id="ahh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ahh" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="card" x="-19.5" y="-36.5" width="989.0" height="486.0" rx="14"/>
+<path class="e" d="M238.0 60.0 L264.0 60.0" marker-end="url(#ah)"/>
+<path class="e" d="M474.0 60.0 L500.0 60.0" marker-end="url(#ah)"/>
+<path class="e" d="M710.0 60.0 L736.0 60.0" marker-end="url(#ah)"/>
+<path class="e" d="M841.0 92.0 L841.0 128.0" marker-end="url(#ah)"/>
+<path class="e" d="M736.0 160.0 L710.0 160.0" marker-end="url(#ah)"/>
+<path class="e" d="M500.0 160.0 L474.0 160.0" marker-end="url(#ah)"/>
+<path class="e" d="M264.0 160.0 L238.0 160.0" marker-end="url(#ah)"/>
+<path class="e" d="M133.0 192.0 L133.0 228.0" marker-end="url(#ah)"/>
+<path class="e" d="M264.0 260.0 L238.0 260.0" marker-end="url(#ah)"/>
+<path class="e" d="M133.0 292.0 L133.0 328.0" marker-end="url(#ah)"/>
+<path class="e" d="M369.0 192.0 L369.0 228.0" marker-end="url(#ah)"/>
+<path class="eh" d="M28.0 360.0 L13.0 360.0 Q4.0 360.0 4.0 351.0 L4.0 11.0 Q4.0 2.0 13.0 2.0 L596.0 2.0 Q605.0 2.0 605.0 11.0 L605.0 28.0" marker-end="url(#ahh)"/>
+<rect class="k-ext" x="28.0" y="28.0" width="210" height="64" rx="10"/>
+<text class="t" x="133.0" y="56.0" text-anchor="middle">Gosuslugi, mail,</text>
+<text class="t" x="133.0" y="72.0" text-anchor="middle">court cabinet</text>
+<rect class="k-agent" x="264.0" y="28.0" width="210" height="64" rx="10"/>
+<text class="t" x="369.0" y="50.0" text-anchor="middle">gosuslugi-collection</text>
+<text class="s" x="369.0" y="67.0" text-anchor="middle">read-only: originals,</text>
+<text class="s" x="369.0" y="81.0" text-anchor="middle">hashes, checkpoint</text>
+<rect class="k-agent" x="500.0" y="28.0" width="210" height="64" rx="10"/>
+<text class="t" x="605.0" y="50.0" text-anchor="middle">Vault ingest</text>
+<text class="s" x="605.0" y="67.0" text-anchor="middle">extraction, cards, deadlines</text>
+<text class="s" x="605.0" y="81.0" text-anchor="middle">(the vault&#x27;s own tools)</text>
+<rect class="k-agent" x="736.0" y="28.0" width="210" height="64" rx="10"/>
+<text class="t" x="841.0" y="50.0" text-anchor="middle">russian-legal-self-review</text>
+<text class="s" x="841.0" y="67.0" text-anchor="middle">stage 1: chronology,</text>
+<text class="s" x="841.0" y="81.0" text-anchor="middle">duty, norm, position</text>
+<rect class="k-human" x="736.0" y="128.0" width="210" height="64" rx="10"/>
+<text class="t" x="841.0" y="157.0" text-anchor="middle">Theses for approval</text>
+<text class="s" x="841.0" y="174.0" text-anchor="middle">gate 1</text>
+<rect class="k-agent" x="500.0" y="128.0" width="210" height="64" rx="10"/>
+<text class="t" x="605.0" y="150.0" text-anchor="middle">russian-legal-drafting</text>
+<text class="s" x="605.0" y="167.0" text-anchor="middle">theses, Word, PDF,</text>
+<text class="s" x="605.0" y="181.0" text-anchor="middle">channel limits</text>
+<rect class="k-agent" x="264.0" y="128.0" width="210" height="64" rx="10"/>
+<text class="t" x="369.0" y="150.0" text-anchor="middle">russian-legal-self-review</text>
+<text class="s" x="369.0" y="167.0" text-anchor="middle">stages 2 and 3: proofreading,</text>
+<text class="s" x="369.0" y="181.0" text-anchor="middle">the pre-filing check</text>
+<rect class="k-agent" x="28.0" y="128.0" width="210" height="64" rx="10"/>
+<text class="t" x="133.0" y="150.0" text-anchor="middle">russian-court-remote-access</text>
+<text class="s" x="133.0" y="167.0" text-anchor="middle">motion for electronic</text>
+<text class="s" x="133.0" y="181.0" text-anchor="middle">review of the case file</text>
+<rect class="k-agent" x="264.0" y="228.0" width="210" height="64" rx="10"/>
+<text class="t" x="369.0" y="250.0" text-anchor="middle">gosuslugi-fssp-submissions</text>
+<text class="s" x="369.0" y="267.0" text-anchor="middle">complaint to bailiffs</text>
+<text class="s" x="369.0" y="281.0" text-anchor="middle">via the portal form</text>
+<rect class="k-human" x="28.0" y="228.0" width="210" height="64" rx="10"/>
+<text class="t" x="133.0" y="264.0" text-anchor="middle">You sign and confirm</text>
+<rect class="k-data" x="28.0" y="328.0" width="210" height="64" rx="10"/>
+<text class="t" x="133.0" y="357.0" text-anchor="middle">Receipt, status, control</text>
+<text class="s" x="133.0" y="374.0" text-anchor="middle">a new incoming document</text>
+<text class="lblh" x="440.0" y="-1.0" text-anchor="middle">feeds the next round</text>
+<rect class="k-human" x="4.0" y="422.0" width="22" height="14" rx="4"/>
+<text class="s" x="34.0" y="433.0">Human decides</text>
+<rect class="k-agent" x="134.0" y="422.0" width="22" height="14" rx="4"/>
+<text class="s" x="164.0" y="433.0">Agent or tool</text>
+<rect class="k-data" x="264.0" y="422.0" width="22" height="14" rx="4"/>
+<text class="s" x="294.0" y="433.0">Data or file</text>
+<rect class="k-ext" x="388.0" y="422.0" width="22" height="14" rx="4"/>
+<text class="s" x="418.0" y="433.0">External system</text>
+</svg>

@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gta-law"
+version = "0.1.0"
+license = { text = "MIT" }
+description = "Legal-document pipeline for Russian government bodies: Markdown vault, procedural graph, deadline control, extraction/OCR, agent skills."
+readme = "README.md"
+# 3.14.8 is the version the suite was run on locally; 3.11 and 3.13 were
+# checked too (see docs/install.md). Older versions are not tested.
+requires-python = ">=3.11"
+# Core: the vault tools (tools/) use the standard library only.
+dependencies = []
+
+[project.optional-dependencies]
+# Text extraction and the OCR queue (extraction/). PyYAML reads front matter in
+# the queue; MarkItDown is the first-choice document converter (optional at run
+# time: without it the built-in readers and Poppler/LibreOffice are used).
+# Do not install markitdown[all]: it adds cloud and network converters.
+# 0.1.9 was reported to fail on every .docx on one machine, so it is excluded;
+# 0.1.7 is the tested version.
+extraction = [
+    "PyYAML>=6",
+    "markitdown[pdf,docx,xlsx,xls]>=0.1.7,<0.1.9",
+]
+# DuckDB and Parquet export of the graph and the index, and run_duckdb_sql.py.
+duckdb = ["duckdb>=2.0"]
+# Tests and lint. PyYAML is here because tests/extraction imports it.
+dev = [
+    "pytest>=8",
+    "ruff>=0.15",
+    "PyYAML>=6",
+]
+# Everything the install script sets up by default.
+all = [
+    "gta-law[extraction,duckdb,dev]",
+]
+
+[tool.setuptools]
+# `extraction` is run as `python3 -m extraction.<module>` and `dashboard` as
+# `python3 -m dashboard`, from any directory once installed. `tools` is shipped
+# as a plain folder of scripts (no __init__.py): the dashboard puts it on
+# sys.path itself, and the scripts also keep working as python3 tools/<name>.py.
+packages = ["extraction", "dashboard", "tools"]
+
+[tool.setuptools.package-data]
+dashboard = ["static/*"]
+[tool.pytest.ini_options]
+testpaths = ["tests", "skills"]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py311"
+extend-exclude = ["examples", "templates"]
+
+[tool.ruff.lint]
+# The rule set the repository is clean under. Stated explicitly because newer
+# ruff releases change their defaults; this keeps results the same everywhere.
+select = ["E4", "E7", "E9", "F"]

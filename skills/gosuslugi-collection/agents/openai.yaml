@@ -1,0 +1,3 @@
+interface:
+  display_name: "Gosuslugi collection"
+  short_description: "Read-only collection of notifications and documents"

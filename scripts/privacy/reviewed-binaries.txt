@@ -1,0 +1,15 @@
+# Reviewed binary files: <sha256>  <path>
+# Each file below was opened and read by hand (text, metadata, embedded
+# images) and contains only fictional demo data. The privacy scan treats any
+# other non-text file as a finding, and treats a listed file whose hash changed
+# as unreviewed. After editing a demo file, review it again and refresh its hash:
+#   shasum -a 256 <path>
+aa5fe690eb2f3b27ec93d561e9de847435548b6c2a7b2341b0a62d64519238b2  examples/demo-vault/raw/sources/demo-case/0001-enforcement-order.pdf
+e86430e50cef9754dbc5fa854ef9c2767475b52b47c77cfcd340f18a9395f015  examples/demo-vault/raw/sources/demo-case/0002-complaint-signed.pdf
+76236386d20d7ec17a9be15a653dc8e6c08e39dbf07129e485a9bb609e0d263f  examples/demo-vault/raw/sources/demo-case/0002-complaint.docx
+e16a53137c7a8a5c4a5f9fe6d2ad17195ef7d06d9ceb1b2580473998f739eacc  examples/demo-vault/raw/sources/demo-case/0003-complaint-decision.pdf
+89c7573fbf27b232708f0e40a0d4c2dd076b0a5681de900a33802d70a77fb7ec  examples/demo-vault/raw/sources/demo-case/0004-bank-letter.pdf
+e916c23f67b08185a0700e1f47c25e424ec839034e97123aecc9da331b8fa54a  examples/demo-vault/raw/sources/demo-case/0005-scan-reply.pdf
+a5549d1078d684b3cbbe587c7cc0c812f21bf6d169f3b339ff0421f09bc70198  examples/demo-vault/raw/sources/demo-case/0006-draft-complaint.docx
+eaad2accf03ec37675cffff01777a494e6b5b4e4eedaee6e417cc4dd8f7bbc6f  docs/assets/social-preview.png
+78e5662d77b53dbd16adb6992e3a7fb9480f026e1d9862e896659e550cd6a0e8  docs/assets/banner-miami.png

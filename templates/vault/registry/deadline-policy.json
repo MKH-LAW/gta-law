@@ -1,0 +1,85 @@
+{
+  "enabled": true,
+  "clock": "confirmed_filing_only",
+  "clock_options": "confirmed_filing_only (default: nothing is assumed, the internal clock starts only from a confirmed filing or an explicit filing_date_override) | document_date_as_filing (opt-in house policy: the document date stands in for the filing date, filing_status presumed)",
+  "verified_on": "2026-11-29",
+  "verified_on_covers": "production calendar only (non-working days and transfers for calendar_years); a year not listed is rejected by the tools, never treated as all working days",
+  "statute_references": "not_verified (see the legal-source check in the skills documentation); do not rely on the encoded statutory periods without checking current law",
+  "calendar_sources": [
+    {
+      "year": 2023,
+      "act": "Постановление Правительства РФ от 29.08.2022 № 1505",
+      "moves": [
+        "Sun 01.01 -> Fri 24.02",
+        "Sun 08.01 -> Mon 08.05"
+      ],
+      "url": "http://government.ru/docs/all/142814/"
+    },
+    {
+      "year": 2024,
+      "act": "Постановление Правительства РФ от 10.08.2023 № 1314",
+      "moves": [
+        "Sat 06.01 -> Fri 10.05",
+        "Sun 07.01 -> Tue 31.12",
+        "Sat 27.04 -> Mon 29.04",
+        "Sat 02.11 -> Tue 30.04",
+        "Sat 28.12 -> Mon 30.12"
+      ],
+      "url": "http://publication.pravo.gov.ru/document/0001202308180053"
+    },
+    {
+      "year": 2025,
+      "act": "Постановление Правительства РФ от 04.10.2024 № 1335",
+      "moves": [
+        "Sat 04.01 -> Fri 02.05",
+        "Sun 05.01 -> Wed 31.12",
+        "Sun 23.02 -> Thu 08.05",
+        "Sat 08.03 -> Fri 13.06",
+        "Sat 01.11 -> Mon 03.11"
+      ],
+      "url": "http://government.ru/docs/all/155500/"
+    },
+    {
+      "year": 2026,
+      "act": "Постановление Правительства РФ от 24.09.2025 № 1466",
+      "moves": [
+        "Sat 03.01 -> Fri 09.01",
+        "Sun 04.01 -> Thu 31.12"
+      ],
+      "url": "http://government.ru/docs/all/161028/"
+    },
+    {
+      "year": 2027,
+      "act": "Постановление Правительства РФ от 17.09.2026 № 1187",
+      "moves": [
+        "Sat 02.01 -> Fri 05.11",
+        "Sun 03.01 -> Fri 31.12",
+        "Sat 20.02 -> Mon 22.02"
+      ],
+      "url": "http://publication.pravo.gov.ru/document/0001202609180037",
+      "note": "Sat 20.02 is a working day; 03.05, 10.05 and 14.06 are days off under art. 112 of the Labour Code (holidays on a weekend move to the next working day). Official publication 18.09.2026, eo number 0001202609180037."
+    }
+  ],
+  "review_by": "2026-12-31",
+  "source_date_review_from_year": 2023,
+  "historical_review_before_year": 2026,
+  "calendar_years": [
+    2023,
+    2024,
+    2025,
+    2026,
+    2027
+  ],
+  "timezone": "Europe/Moscow",
+  "scope": "Internal control reminder, not a statutory deadline and not a determination of violation",
+  "registration_resets_clock": false,
+  "forwarding_closes_control": false,
+  "fallback_internal_control": {
+    "days": 14,
+    "unit": "calendar",
+    "applies_when": "No statutory or addressee-regulation deadline is confirmed for the document; the result is an internal control reminder, not a statutory deadline",
+    "older_source_date": "Before source_date_review_from_year, apply only after the date is confirmed against the document itself",
+    "basis": "House policy: two-week internal control where an external deadline is not confirmed",
+    "authorized_on": "not_set"
+  }
+}
